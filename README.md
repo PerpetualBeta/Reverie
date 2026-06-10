@@ -74,4 +74,4 @@ Reverie ships as manual `.pkg` downloads — there's no in-app updater. macOS sc
 
 ---
 
-Reverie is provided by [Jorvik Software](https://jorviksoftware.cc/). Public Domain — do whatever you like with it.
+Reverie is provided by [Jorvik Software](https://jorviksoftware.cc/). If you find it useful, consider [buying me a coffee](https://jorviksoftware.cc/donate).
