@@ -11,6 +11,12 @@ A meditative macOS screensaver. Roulette curves — hypotrochoids and epitrochoi
 
 Download `Reverie.pkg` from the [latest release](https://github.com/PerpetualBeta/Reverie/releases/latest) and double-click it. The installer drops `Reverie.saver` into `/Library/Screen Savers/` (system-wide).
 
+Or install it with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask perpetualbeta/jorvik/reverie
+```
+
 Then: **System Settings → Screen Saver → Reverie**.
 
 To uninstall: System Settings → Screen Saver → pick anything else, then `sudo rm -rf "/Library/Screen Savers/Reverie.saver"`.
