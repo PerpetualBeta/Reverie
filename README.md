@@ -11,11 +11,13 @@ A meditative macOS screensaver. Roulette curves — hypotrochoids and epitrochoi
 
 Download `Reverie.pkg` from the [latest release](https://github.com/PerpetualBeta/Reverie/releases/latest) and double-click it. The installer drops `Reverie.saver` into `/Library/Screen Savers/` (system-wide).
 
-Or install it with [Homebrew](https://brew.sh):
+Or install it with [Homebrew](https://brew.sh). Note that the cask places `Reverie.saver` in your own `~/Library/Screen Savers` rather than system-wide:
 
 ```sh
 brew install --cask perpetualbeta/jorvik/reverie
 ```
+
+Every release also carries `Reverie.zip`, holding the same signed and notarised `Reverie.saver`. That is what the cask fetches. You can take it directly and drop the saver into `~/Library/Screen Savers` yourself, but the `.pkg` is the better route for a browser download: the installer is a trusted system process, so its output arrives without the quarantine flag a downloaded archive carries with it.
 
 Then: **System Settings → Screen Saver → Reverie**.
 
@@ -66,17 +68,23 @@ To rebuild the icon (a self-referential hypotrochoid in the brand colour):
 swift generate_icon.swift
 ```
 
-To produce a fully signed, notarised, and stapled `.pkg`:
+To produce fully signed, notarised, and stapled artefacts:
 
 ```bash
-gmake release          # → .build/Reverie.pkg
+gmake release          # → .build/Reverie.pkg and .build/Reverie.zip
 ```
+
+Both are shipped. The `.pkg` installs system-wide and is what the product page links; the `.zip` is what the Homebrew cask fetches.
 
 The dev targets use ad-hoc signing for speed and are suitable for personal installation. The `release` target performs Developer ID signing and notarisation through the shared `release.mk` pipeline; Release Manager invokes the same target when cutting an official release.
 
 ## Updates
 
-Reverie ships as manual `.pkg` downloads — there's no in-app updater. macOS screensavers don't have the right lifecycle for Sparkle (no persistent process, no menu to host a "Check for Updates" command). Watch the [Releases page](https://github.com/PerpetualBeta/Reverie/releases) for new versions, or the [Jorvik Software](https://jorviksoftware.cc/) blog.
+There is no in-app updater. macOS screensavers don't have the right lifecycle for Sparkle (no persistent process, no menu to host a "Check for Updates" command).
+
+Installed from the `.pkg`, nothing checks for you. Watch the [Releases page](https://github.com/PerpetualBeta/Reverie/releases) for new versions, or the [Jorvik Software](https://jorviksoftware.cc/) blog.
+
+Installed from the tap, `brew upgrade --cask reverie` does update it. Reverie's cask is the only Jorvik cask that omits `auto_updates true`, because every other app has Sparkle and tells Homebrew to keep its hands off. So Homebrew is genuinely Reverie's update path rather than a convenience.
 
 ---
 
