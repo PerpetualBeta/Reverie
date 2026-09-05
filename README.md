@@ -76,7 +76,7 @@ gmake release          # → .build/Reverie.pkg and .build/Reverie.zip
 
 Both are shipped. The `.pkg` installs system-wide and is what the product page links; the `.zip` is what the Homebrew cask fetches.
 
-The dev targets use ad-hoc signing for speed and are suitable for personal installation. The `release` target performs Developer ID signing and notarisation through the shared `release.mk` pipeline; Release Manager invokes the same target when cutting an official release.
+The dev targets use ad-hoc signing for speed and are suitable for personal installation. The `release` target performs Developer ID signing and notarisation through the shared `release.mk` pipeline, which is also the target used when cutting an official release.
 
 ## Updates
 
