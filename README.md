@@ -50,6 +50,8 @@ The brand contract is "no preferences", so there's nothing to configure — just
 Reverie's `Makefile` does double duty: dev-iteration targets for fast local work, plus the shared Jorvik `release.mk` (in the [`jorvik-release`](https://github.com/PerpetualBeta/jorvik-release) sibling repo) for full sign/notarise/package release builds. GNU Make 4+ is required (`brew install make` installs it as `gmake`; macOS bundles 3.81 which lacks the `.ONESHELL` and `.SHELLFLAGS` directives `release.mk` uses).
 
 ```bash
+brew install make
+git clone https://github.com/PerpetualBeta/jorvik-release.git
 git clone https://github.com/PerpetualBeta/Reverie.git
 cd Reverie
 gmake dev-install      # arm64-only ad-hoc build → ~/Library/Screen Savers/
